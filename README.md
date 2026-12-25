@@ -1,6 +1,6 @@
 # NVForever settings: what each one costs in FPS
 
-Over 100 benchmark runs of [NVForever](https://github.com/LootJunkieAzza/NVForever) (an open-source Fallout: New Vegas engine) on one gaming laptop, at 2560×1600: what every graphics setting costs, what it looks like, and a set that keeps **118 fps or more outside battles** and still looks good.
+Over 100 benchmark runs of [NVForever](https://github.com/LootJunkieAzza/NVForever) (an open-source Fallout: New Vegas engine) on one gaming laptop, at 2560×1600: what every graphics setting costs, what it looks like, and a set that keeps **118 fps or more in the non-battle scenes** and still looks good.
 
 ![What each setting costs](images/cost-chart.png)
 
@@ -16,7 +16,7 @@ Over 100 benchmark runs of [NVForever](https://github.com/LootJunkieAzza/NVForev
 2. **Use DLSS Quality.** Turning upscaling off costs about a quarter of the frame rate. Balanced and Performance gain almost nothing here.
 3. **Volumetric clouds are the one setting that can halve your frame rate.**
 4. **Leave the DLSS model on Default.** Models L and M cost 20–27 %.
-5. **Battles are CPU-bound** on this machine (about 50 fps, GPU under half busy). No graphics setting fixes that.
+5. **Large battles are CPU-bound** on this machine: the benchmark's 25 against 25 fight runs at about 50 fps with the GPU under half busy, and no graphics setting I tried fixed that. Smaller fights were not measured.
 
 ## Recommended settings
 
@@ -78,7 +78,7 @@ Average fps (1 % low). "Before" is my previous setup: FSR 3.1 upscaling and most
 | The Strip, night | 161 (124) | 141 (104) |
 | Saloon interior | 173 (140) | 133 (116) |
 | Casino interior | 168 (132) | 128 (98) |
-| Battle in Goodsprings | 56 (28) | 50 (27) |
+| Battle in Goodsprings, 25 against 25 | 56 (28) | 50 (27) |
 
 **Goodsprings** (left before, right after)
 
@@ -261,7 +261,7 @@ The engine's presets at Goodsprings, for reference (they do not include my upsca
 - Borderless window at 2560×1600, uncapped, performance power mode, no third-party overlays.
 - The baseline for single-setting runs has DLSS Quality on and most extras off; the sweep draws the engine's performance overlay.
 - The benchmark draws no generated frames and outputs no HDR. In the game V-Sync and HDR change the numbers.
-- Only the battle scene has characters. Real play is heavier.
+- Only the battle scene (25 against 25) has characters. Real play in the open is heavier than these scenes; a typical fight with a few enemies was not measured.
 - Screenshots are SDR, so the game looks different on an HDR screen. Clouds and water move between runs, which adds some difference of its own.
 
 ---
