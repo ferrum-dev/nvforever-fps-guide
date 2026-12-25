@@ -215,17 +215,21 @@ One benchmark run each, Goodsprings unless marked; repeat runs of the baseline d
 
 ## Ray tracing
 
-The engine's benchmark never switched ray tracing on (its log says `off`), so these come from normal play: standing at the start point, 45 seconds, median frame time, two runs each. The log confirms ray tracing was on. **These numbers are not comparable with the tables above**, only with each other.
+The engine's benchmark never switched ray tracing on (its log says `off`), so these come from normal play: 45 seconds, median frame time, two runs each. The log confirms whether ray tracing was on. **These numbers are not comparable with the tables above**, only with each other.
+
+The outdoor rows were measured from a save, standing on a street in Goodsprings. An earlier version of this table measured them from a new game, where a DLC message box stayed open during most of each run; those numbers were wrong and are replaced. The indoor rows were measured at the start point.
 
 | Place | Setting | Frame time, run 1 / run 2 | ≈ FPS |
 |---|---|---|---:|
-| Goodsprings, outdoors | Ray tracing off | 9.2 / 9.4 ms | 108 |
-| Goodsprings, outdoors | Bounce light, indoors and outdoors | 9.8 / 9.6 ms | 103 |
-| Goodsprings, outdoors | Same, look Softer | 9.6 / 9.4 ms | 106 |
-| Goodsprings, outdoors | Same, look Pronounced | 9.8 / 9.6 ms | 103 |
+| Goodsprings, outdoors | Ray tracing off | 10.2 / 10.7 ms | 95 |
+| Goodsprings, outdoors | Bounce light, indoors and outdoors | 10.2 / 10.5 ms | 97 |
+| Goodsprings, outdoors | Same, look Softer | 10.3 / 10.4 ms | 97 |
+| Goodsprings, outdoors | Same, look Pronounced | 10.4 / 10.2 ms | 97 |
 | Doc's house, indoors | Ray tracing off | 6.6 / 6.8 ms | 150 |
 | Doc's house, indoors | Bounce light | 6.7 / 6.6 ms | 150 |
 | Doc's house, indoors | Bounce light + lamp shadows | 7.0 / 6.8 ms | 145 |
+
+At the outdoor spot the frame rate is held by the engine's main thread, not the GPU, so the differences between the outdoor rows are within the noise.
 
 **Screen-space reflections** could not be measured: they need a PBR material pack, and the base game has none.
 
@@ -261,7 +265,7 @@ The engine's presets at Goodsprings, for reference (they do not include my upsca
 - Borderless window at 2560×1600, uncapped, performance power mode, no third-party overlays.
 - The baseline for single-setting runs has DLSS Quality on and most extras off; the sweep draws the engine's performance overlay.
 - The benchmark draws no generated frames and outputs no HDR. In the game V-Sync and HDR change the numbers.
-- Only the battle scene (25 against 25) has characters. Real play in the open is heavier than these scenes; a typical fight with a few enemies was not measured.
+- Only the battle scene (25 against 25) has characters. Real play in the open is heavier than these scenes; a typical fight with a few enemies was not measured. Standing on a street in Goodsprings in a real save gave about 97 fps with my set, against 119 in the benchmark scene (which was measured without ray tracing).
 - Screenshots are SDR, so the game looks different on an HDR screen. Clouds and water move between runs, which adds some difference of its own.
 
 ---
