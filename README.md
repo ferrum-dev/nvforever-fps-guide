@@ -37,6 +37,8 @@ What I run. The idea: take what is visible and cheap, leave what is expensive an
 | Shadow resolution | 2048 | 🟡 at 4096 | 4096 costs about 3 % and is hard to tell apart |
 | Heat haze, explosion blur | Off | — | Personal choice: nothing that blurs the picture |
 
+I have since also turned on **ray-traced bounce light** (indoors and outdoors, look Faithful, lamp shadows off). The frame rates in this report for my set, including the headline figure and "Before and after", were measured without it; its cost is under [Ray tracing](#ray-tracing).
+
 The exact keys for `NVForever.ini` (section `[Settings]`, game closed):
 
 ```ini
@@ -59,6 +61,8 @@ light-shadows=Quality
 shadow-resolution=2048
 heat-haze=0
 tweak-no-explosion-blur=1
+rt-bounce-light=1
+rt-bounce-light-outdoors=1
 ```
 
 ## Before and after
