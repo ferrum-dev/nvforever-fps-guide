@@ -17,6 +17,7 @@ Over 100 benchmark runs of [NVForever](https://github.com/LootJunkieAzza/NVForev
 3. **Volumetric clouds are the one setting that can halve your frame rate.**
 4. **Leave the DLSS model on Default.** Models L and M cost 20–27 %.
 5. **Large battles are CPU-bound** on this machine: the benchmark's 25 against 25 fight runs at about 50 fps with the GPU under half busy, and no graphics setting I tried fixed that. Smaller fights were not measured.
+6. **A quiet street can be engine-bound too.** Standing on a street in Goodsprings in a real save, the main thread took about 10 ms a frame and the GPU about 6 ms, so lowering settings gained little: about 97 fps with my set, about 118 with nearly everything off.
 
 ## Recommended settings
 
