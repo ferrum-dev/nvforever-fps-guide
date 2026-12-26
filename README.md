@@ -110,9 +110,9 @@ Measured by the engine's settings sweep at Goodsprings (baseline 126 fps, 3-seco
 | 🔴 | Upscaler | DLSS → Off | -30 | 24 % | [clear](images/settings/upoff.jpg) |
 | 🔴 | Upscaling mode | Quality → Native AA | -26 | 20 % | [subtle](images/settings/native-aa.jpg) |
 | 🟠 | Screen-space bounce light * | Off → On | -14 | 11 % | [hard to see in a still](images/settings/ssgi.jpg) |
-| 🟠 | Full-detail scenery | Off → 9 x 9 | -13 | 10 % | [hard to see in a still](images/settings/detail9.jpg) |
+| 🟠 | Full-detail scenery | Off → 9×9 | -13 | 10 % | [hard to see in a still](images/settings/detail9.jpg) |
 | 🟠 | Terrain height blending | Off → On | -11 | 9 % | [hard to see in a still](images/settings/heightblend.jpg) |
-| 🟠 | Full-detail scenery | Off → 7 x 7 | -9 | 7 % | [hard to see in a still](images/settings/detail7.jpg) |
+| 🟠 | Full-detail scenery | Off → 7×7 | -9 | 7 % | [hard to see in a still](images/settings/detail7.jpg) |
 | 🟡 | Terrain shadows * | Off → On | -7 | 6 % | [hard to see in a still](images/settings/terrshadow.jpg) |
 | 🟡 | Distant terrain and objects | Off → On | -7 | 5 % | [clear](images/settings/distlod-off.jpg) |
 | 🟡 | Volumetric light * | Off → On | -6 | 5 % | [hard to see in a still](images/settings/vollight.jpg) |
@@ -169,54 +169,54 @@ Where a row reads "On → …" or "Quality → Off", a negative "lost" means the
 
 ### Settings that need a restart, and middle values
 
-One benchmark run each, Goodsprings unless marked; repeat runs of the baseline differ by about ±2 fps. "Lost" is the share of the row's starting frame rate; a negative value means the change made the game faster.
+One benchmark run each, Goodsprings unless marked; repeat runs of the baseline differ by about ±2 fps. "Lost" is the share of the row's starting frame rate; a negative value means the change made the game faster. As in the table above, "FPS" is the change. Both are computed from unrounded frame rates, so they can differ by one from what the rounded "before → after" values give.
 
-| | Setting | Change | FPS | Difference | Lost |
-|---|---|---|---|---:|---:|
-| 🟡 | Light shadows (saloon) | Off → Performance | 163 → 152 | -10 | 7 % |
-| 🔴 | Light shadows (saloon) | Off → Quality | 163 → 136 | -26 | 17 % |
-| 🔴 | Physical lighting * | Off → On | 133 → 112 | -21 | 16 % |
-| 🟢 | Subsurface scattering * (with physical lighting) | Off → On | 112 → 110 | -2 | 2 % |
-| 🟠 | Volumetric clouds * (with physical lighting) | Off → Normal | 112 → 104 | -8 | 7 % |
-| 🟢 | Cloud height (with physical lighting and clouds) | Default → Highest | 104 → 107 | +3 | -3 % |
-| 🔴 | Volumetric clouds * | Off → Normal | 133 → 79 | -53 | 41 % |
-| 🟢 | Texture size | Full → Half | 133 → 136 | +3 | -2 % |
-| 🔵 | Texture size | Full → Quarter | 133 → 137 | +4 | -3 % |
-| 🟢 | Anisotropic filtering | On → Off | 133 → 133 | ±0 | ±0 |
-| 🟢 | Authored materials | On → Off | 133 → 132 | ±0 | ±0 |
-| 🟢 | Reflections on authored materials | Sky and room → Off | 133 → 132 | ±0 | ±0 |
-| 🟢 | Reflections on authored materials | Sky and room → Scene | 133 → 131 | -1 | 2 % |
-| 🟢 | Occlusion culling | On → Off | 133 → 135 | +2 | -2 % |
-| 🔵 | Smooth terrain | 4×4 → Off | 133 → 139 | +7 | -5 % |
-| 🟢 | Smooth terrain | 4×4 → 2×2 | 133 → 136 | +4 | -2 % |
-| 🟢 | Smooth terrain | 4×4 → 4×4 near | 133 → 133 | ±0 | ±0 |
-| 🔵 | Upscaler | DLSS → FSR 3.1 | 133 → 143 | +10 | -8 % |
-| 🔵 | Upscaler | DLSS → SGSR 2 | 133 → 168 | +36 | -26 % |
-| 🔵 | Upscaling mode | Quality → Balanced | 133 → 137 | +5 | -3 % |
-| 🟢 | Upscaling mode | Quality → Performance | 133 → 132 | -1 | 1 % |
-| 🔴 | DLSS model | Default → L | 133 → 97 | -36 | 27 % |
-| 🔴 | DLSS model | Default → M | 133 → 105 | -27 | 21 % |
-| 🟢 | Shadow distance | 100% → 60% | 133 → 134 | +2 | -1 % |
-| 🟢 | Shadow distance | 100% → 40% | 133 → 136 | +3 | -2 % |
-| 🟢 | Shadow distance | 100% → 20% | 133 → 136 | +3 | -2 % |
-| 🔵 | Actor distance (battle) | 100% → 10% | 53 → 55 | +2 | -4 % |
-| 🟢 | Head tracking (battle) | On → Off | 53 → 55 | +2 | -4 % |
-| 🟢 | Foot IK (battle) | On → Off | 53 → 53 | ±0 | ±0 |
-| 🟢 | NPC diagonal movement (battle) | Off → On | 53 → 53 | ±0 | ±0 |
+| | Setting | Change | FPS | Lost | Before → after |
+|---|---|---|---:|---:|---|
+| 🔴 | Volumetric clouds * | Off → Normal | -53 | 40 % | 133 → 79 |
+| 🔴 | DLSS model | Default → L | -36 | 27 % | 133 → 97 |
+| 🔴 | DLSS model | Default → M | -27 | 20 % | 133 → 105 |
+| 🔴 | Light shadows (saloon) | Off → Quality | -26 | 16 % | 163 → 136 |
+| 🔴 | Physical lighting * | Off → On | -21 | 15 % | 133 → 112 |
+| 🟠 | Volumetric clouds * (with physical lighting) | Off → Normal | -8 | 7 % | 112 → 104 |
+| 🟡 | Light shadows (saloon) | Off → Performance | -10 | 6 % | 163 → 152 |
+| 🟢 | Subsurface scattering * (with physical lighting) | Off → On | -2 | 2 % | 112 → 110 |
+| 🟢 | Reflections on authored materials | Sky and room → Scene | -1 | 1 % | 133 → 131 |
+| 🟢 | Upscaling mode | Quality → Performance | -1 | ±0 | 133 → 132 |
+| 🟢 | Reflections on authored materials | Sky and room → Off | ±0 | ±0 | 133 → 132 |
+| 🟢 | Authored materials | On → Off | ±0 | ±0 | 133 → 132 |
+| 🟢 | Anisotropic filtering | On → Off | ±0 | ±0 | 133 → 133 |
+| 🟢 | Smooth terrain | 4×4 → 4×4 near | ±0 | ±0 | 133 → 133 |
+| 🟢 | NPC diagonal movement (battle) | Off → On | ±0 | ±0 | 53 → 53 |
+| 🟢 | Foot IK (battle) | On → Off | ±0 | ±0 | 53 → 53 |
+| 🟢 | Shadow distance | 100% → 60% | +2 | -1 % | 133 → 134 |
+| 🟢 | Occlusion culling | On → Off | +2 | -2 % | 133 → 135 |
+| 🟢 | Texture size | Full → Half | +3 | -2 % | 133 → 136 |
+| 🟢 | Shadow distance | 100% → 40% | +3 | -2 % | 133 → 136 |
+| 🟢 | Cloud height (with physical lighting and clouds) | Default → Highest | +3 | -2 % | 104 → 107 |
+| 🔵 | Shadow distance | 100% → 20% | +3 | -3 % | 133 → 136 |
+| 🔵 | Smooth terrain | 4×4 → 2×2 | +4 | -3 % | 133 → 136 |
+| 🔵 | Head tracking (battle) | On → Off | +2 | -3 % | 53 → 55 |
+| 🔵 | Texture size | Full → Quarter | +4 | -3 % | 133 → 137 |
+| 🔵 | Actor distance (battle) | 100% → 10% | +2 | -3 % | 53 → 55 |
+| 🔵 | Upscaling mode | Quality → Balanced | +5 | -3 % | 133 → 137 |
+| 🔵 | Smooth terrain | 4×4 → Off | +7 | -5 % | 133 → 139 |
+| 🔵 | Upscaler | DLSS → FSR 3.1 | +10 | -8 % | 133 → 143 |
+| 🔵 | Upscaler | DLSS → SGSR 2 | +36 | -27 % | 133 → 168 |
 
 ### Anti-aliasing without upscaling
 
 "Lost" is compared with anti-aliasing off.
 
-| Mode | FPS | Lost |
-|---|---:|---:|
-| Off | 146 | — |
-| FXAA | 145 | 1 % |
-| SMAA | 141 | 3 % |
-| TAA | 138 | 5 % |
-| 2x | 127 | 13 % |
-| 4× | 100 | 32 % |
-| 8x | 68 | 53 % |
+| | Mode | FPS | Lost | Average fps |
+|---|---|---:|---:|---:|
+| — | Off | — | — | 146 |
+| 🟢 | FXAA | ±0 | ±0 | 145 |
+| 🟡 | SMAA | -5 | 3 % | 141 |
+| 🟡 | TAA | -8 | 5 % | 138 |
+| 🟠 | 2× | -19 | 13 % | 127 |
+| 🔴 | 4× | -45 | 31 % | 100 |
+| 🔴 | 8× | -78 | 53 % | 68 |
 
 ## Ray tracing
 
