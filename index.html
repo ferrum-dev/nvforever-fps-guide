@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVForever FPS guide: before and after</title>
+<style>
+  body{margin:0;padding:24px;background:#0d1117;color:#e6edf3;font:15px/1.4 system-ui,sans-serif}
+  h1{margin:0 0 4px;font-size:22px} p{margin:0 0 20px;color:#9198a1}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  #grid button{all:unset;cursor:zoom-in} #grid button:focus-visible{outline:2px solid #4493f8}
+  #grid img{display:block;width:100%;aspect-ratio:1920/1204;object-fit:cover;border-radius:6px}
+  dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#000;color:#e6edf3}
+  dialog img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+  #cap{position:fixed;left:0;right:0;bottom:0;padding:6px 12px;background:#000a;text-align:center;pointer-events:none}
+  .nav{position:fixed;top:50%;translate:0 -50%;border:0;background:#0008;color:#fff;font-size:40px;padding:16px;cursor:pointer}
+  #prev{left:0} #next{right:0}
+</style>
+<h1>Before and after screenshots</h1>
+<p>Click a picture to view it full screen. Arrows switch, Esc closes.</p>
+<div id="grid"></div>
+<dialog id="box">
+  <img id="big" alt="" tabindex="-1" autofocus>
+  <button class="nav" id="prev" aria-label="Previous">&#8249;</button>
+  <button class="nav" id="next" aria-label="Next">&#8250;</button>
+  <div id="cap"></div>
+</dialog>
+<script>
+const items = [{"t": "Volumetric clouds: Off \u2192 High", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/clouds-high.jpg"}, {"t": "Upscaler: DLSS Quality \u2192 Off", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/upoff.jpg"}, {"t": "Upscaling mode: DLSS Quality \u2192 Native AA", "n": "Difference in this view: subtle. Scene: goodsprings-day.", "src": "images/settings/native-aa.jpg"}, {"t": "Upscaler: DLSS \u2192 Bilinear", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/bilinear.jpg"}, {"t": "Screen-space bounce light: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: saloon-interior.", "src": "images/settings/ssgi.jpg"}, {"t": "Light shadows: Off \u2192 Quality", "n": "Difference in this view: clear. Scene: saloon-interior.", "src": "images/settings/lampshadow.jpg"}, {"t": "Full-detail scenery: Off \u2192 9\u00d79", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/detail9.jpg"}, {"t": "Full-detail scenery: Off \u2192 7\u00d77", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/detail7.jpg"}, {"t": "Terrain shadows: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/terrshadow.jpg"}, {"t": "Cloud shadows: Off \u2192 On", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/cloudshadow.jpg"}, {"t": "Volumetric light: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: saloon-interior.", "src": "images/settings/vollight.jpg"}, {"t": "Shadow resolution: 2048 \u2192 4096", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/shadow4096.jpg"}, {"t": "Sun shadows: Quality \u2192 Off", "n": "Difference in this view: subtle. Scene: goodsprings-day.", "src": "images/settings/sun-off.jpg"}, {"t": "Shadow distance: 100% \u2192 0%", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/shadowdist-0.jpg"}, {"t": "Longer sun shadows: On \u2192 Off", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/fine-off.jpg"}, {"t": "Ambient occlusion: Quality \u2192 Off", "n": "Difference in this view: subtle. Scene: saloon-interior.", "src": "images/settings/ao-off.jpg"}, {"t": "Distant terrain and objects: On \u2192 Off", "n": "Difference in this view: clear. Scene: hoover-vista.", "src": "images/settings/distlod-off.jpg"}, {"t": "Distant objects: Off \u2192 12 cells", "n": "Difference in this view: subtle. Scene: hoover-vista.", "src": "images/settings/distobj12.jpg"}, {"t": "Tree distance: default \u2192 maximum", "n": "Difference in this view: hard to see in a still. Scene: hoover-vista.", "src": "images/settings/trees-max.jpg"}, {"t": "Object distance: 100% \u2192 10%", "n": "Difference in this view: clear. Scene: hoover-vista.", "src": "images/settings/objdist-low.jpg"}, {"t": "Item distance: 100% \u2192 10%", "n": "Difference in this view: hard to see in a still. Scene: saloon-interior.", "src": "images/settings/itemdist-low.jpg"}, {"t": "Aerial perspective: Off \u2192 On", "n": "Difference in this view: clear. Scene: hoover-vista.", "src": "images/settings/aerial.jpg"}, {"t": "Desert haze: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: hoover-vista.", "src": "images/settings/deserthaze.jpg"}, {"t": "Heat haze: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/heathaze.jpg"}, {"t": "Sun shafts: On \u2192 Off", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/shafts-off.jpg"}, {"t": "Night sky detail: Off \u2192 On", "n": "Difference in this view: clear. Scene: strip-night.", "src": "images/settings/nightsky.jpg"}, {"t": "Distant lights: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: strip-night.", "src": "images/settings/distlights.jpg"}, {"t": "Bloom: On \u2192 Off", "n": "Difference in this view: hard to see in a still. Scene: strip-night.", "src": "images/settings/bloom-off.jpg"}, {"t": "Light glow: On \u2192 Off", "n": "Difference in this view: subtle. Scene: strip-night.", "src": "images/settings/glow-off.jpg"}, {"t": "Neon glow: On \u2192 Off", "n": "Difference in this view: hard to see in a still. Scene: strip-night.", "src": "images/settings/neon-off.jpg"}, {"t": "Colour grade: On \u2192 Off", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/grade-off.jpg"}, {"t": "Sharpening: On \u2192 Off", "n": "Difference in this view: subtle. Scene: goodsprings-day.", "src": "images/settings/sharpen-off.jpg"}, {"t": "Terrain height blending: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: mojave-stream.", "src": "images/settings/heightblend.jpg"}, {"t": "Terrain anti-tiling: Off \u2192 On", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/antitile.jpg"}, {"t": "Terrain parallax: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: mojave-stream.", "src": "images/settings/parallax.jpg"}, {"t": "Blend meshes into ground: Off \u2192 On", "n": "Difference in this view: hard to see in a still. Scene: mojave-stream.", "src": "images/settings/blend.jpg"}, {"t": "Grass: On \u2192 Off", "n": "Difference in this view: hard to see in a still. Scene: mojave-stream.", "src": "images/settings/grass-off.jpg"}, {"t": "Grass distance: 100% \u2192 10%", "n": "Difference in this view: hard to see in a still. Scene: mojave-stream.", "src": "images/settings/grassdist.jpg"}, {"t": "Enhanced water effects: On \u2192 Off", "n": "Difference in this view: hard to see in a still. Scene: lake-mead-water.", "src": "images/settings/waterfx-off.jpg"}, {"t": "Water reflections: On \u2192 Off", "n": "Difference in this view: hard to see in a still. Scene: lake-mead-water.", "src": "images/settings/waterrefl-off.jpg"}, {"t": "Mirrored reflections: On \u2192 Off", "n": "Difference in this view: clear. Scene: lake-mead-water.", "src": "images/settings/mirror-off.jpg"}, {"t": "Tonemapping preset: Default \u2192 AgX Neutral", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/tm-agx.jpg"}, {"t": "Tonemapping preset: Default \u2192 Mojave Filmic", "n": "Difference in this view: hard to see in a still. Scene: goodsprings-day.", "src": "images/settings/tm-filmic.jpg"}, {"t": "Tonemapping preset: Default \u2192 Mojave Clarity", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/tm-clarity.jpg"}, {"t": "Tonemapping preset: Default \u2192 Desert Noir", "n": "Difference in this view: clear. Scene: goodsprings-day.", "src": "images/settings/tm-noir.jpg"}];
+const base = "https://raw.githubusercontent.com/ferrum-dev/nvforever-fps-guide/main/";
+let cur = 0;
+function show(i){
+  cur = (i + items.length) % items.length;
+  const it = items[cur];
+  big.src = base + it.src;
+  big.alt = it.t;
+  cap.textContent = (cur + 1) + "/" + items.length + "  " + it.t + ". " + it.n;
+}
+items.forEach((it, i) => {
+  const b = document.createElement("button");
+  const img = new Image();
+  img.loading = "lazy"; img.src = base + it.src; img.alt = it.t;
+  b.append(img, it.t);
+  b.onclick = () => {
+    show(i);
+    box.showModal();
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  grid.append(b);
+});
+big.onclick = () => box.close();
+prev.onclick = () => show(cur - 1);
+next.onclick = () => show(cur + 1);
+box.onclose = () => { if (document.fullscreenElement) document.exitFullscreen(); };
+document.onfullscreenchange = () => { if (!document.fullscreenElement) box.close(); };
+addEventListener("keydown", e => {
+  if (!box.open) return;
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === "ArrowRight") show(cur + 1);
+});
+</script>
+</html>

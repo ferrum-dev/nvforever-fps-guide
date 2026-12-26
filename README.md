@@ -2,6 +2,8 @@
 
 Over 100 benchmark runs of [NVForever](https://github.com/LootJunkieAzza/NVForever) (an open-source Fallout: New Vegas engine) on one gaming laptop, at 2560×1600: what every graphics setting costs, what it looks like, and a set that keeps **118 fps or more in the non-battle scenes** and still looks good.
 
+[**View all screenshots full screen**](https://ferrum-dev.github.io/nvforever-fps-guide/)
+
 ![What each setting costs](images/cost-chart.png)
 
 🟢 under 3 % · 🟡 3–7 % · 🟠 7–15 % · 🔴 over 15 % · 🔵 makes the game faster
